@@ -1,3 +1,5 @@
+const netlifySiteUrl = process.env.NETLIFY === 'true' ? process.env.URL : undefined;
+
 export const profile = {
   name: 'Abdullah Usman',
   initials: 'AU',
@@ -11,7 +13,7 @@ export const profile = {
   phone: '+92-317-7316347',
   github: 'https://github.com/AbdullahUsman0',
   linkedin: 'https://www.linkedin.com/in/abdullah-usman-fast/',
-  siteUrl: 'https://abdullahusman0.github.io',
+  siteUrl: netlifySiteUrl?.replace(/\/$/, '') || 'https://abdullahusman0.github.io',
 };
 
 export const focus = [

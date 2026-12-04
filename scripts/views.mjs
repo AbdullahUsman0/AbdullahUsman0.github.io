@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { profile, focus, experience, ventures, socialImpact, education, recognition, leadership, campusAmbassadors, certifications, skills } from '../content/profile.mjs';
 import { categories, projects, additionalProjects, foundations } from '../content/projects.mjs';
 import { researchAreas, researchProjects } from '../content/research.mjs';
@@ -9,6 +11,18 @@ const featured = projects.filter(({featuredPriority}) => featuredPriority).sort(
 const [lead, ...otherFeatured] = featured;
 const tel = `tel:${profile.phone.replace(/[^+\d]/g, '')}`;
 const email = `mailto:${profile.email}`;
+
+function versionedAsset(filename) {
+  const content = readFileSync(new URL(`../static/${filename}`, import.meta.url));
+  const version = createHash('sha256').update(content).digest('hex').slice(0, 12);
+  return `/assets/${filename}?v=${version}`;
+}
+
+const stylesheet = versionedAsset('site.css');
+const shareImage = versionedAsset('social.png');
+const monogram = versionedAsset('monogram.svg');
+const portrait = versionedAsset('abdullah-portrait.webp');
+const smallPortrait = versionedAsset('abdullah-portrait-440.webp');
 
 const icons = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
@@ -54,15 +68,15 @@ export function layout({title, description, path, body, noindex = false}) {
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
-  <meta property="og:image" content="${esc(profile.siteUrl)}/assets/social.png">
+  <meta property="og:image" content="${esc(profile.siteUrl)}${shareImage}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${esc(profile.name)} portfolio, AI engineering and intelligent automation">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml">
+  <link rel="icon" href="${monogram}" type="image/svg+xml">
   <link rel="preload" href="/assets/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   ${path === '/' ? '<link rel="preload" href="/assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>' : ''}
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="${stylesheet}">
   <script src="/assets/theme.js"></script>
   <script src="/assets/site.js" defer></script>
   ${path === '/' ? `<script type="application/ld+json">${person}</script>` : ''}
@@ -124,7 +138,7 @@ export function home(availableCVs) {
     <div class="actions">${button('Explore selected work', '#work')}${button('View experience', '/experience/', 'secondary')}</div>
     <div class="hero__meta">${status(profile.availability)}<span>${esc(profile.location)}</span></div>
   </div><figure class="hero-portrait">
-    <div class="hero-portrait__mat"><div class="hero-portrait__frame"><img src="/assets/abdullah-portrait.webp" srcset="/assets/abdullah-portrait-440.webp 440w, /assets/abdullah-portrait.webp 900w" sizes="(max-width: 700px) 35vw, (max-width: 1050px) 37vw, 375px" alt="${esc(profile.name)} in a plaza with a mosque and domed fountain behind him" width="900" height="1125" fetchpriority="high"></div></div>
+    <div class="hero-portrait__mat"><div class="hero-portrait__frame"><img src="${portrait}" srcset="${smallPortrait} 440w, ${portrait} 900w" sizes="(max-width: 700px) 35vw, (max-width: 1050px) 37vw, 375px" alt="${esc(profile.name)} in a plaza with a mosque and domed fountain behind him" width="900" height="1125" fetchpriority="high"></div></div>
   </figure></section>
   <div class="focus-band"><div class="shell focus-grid" aria-label="Professional focus">${focus.map((item, index) => `<article class="focus-item">${icon(['agent', 'check', 'layers', 'code'][index])}<div><h2>${link(item.title, `/projects/?focus=${item.filter}`)}</h2><p>${esc(item.description)}</p></div></article>`).join('')}</div></div>
   <section class="shell section" id="experience" aria-labelledby="experience-title">

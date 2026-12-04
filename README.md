@@ -2,7 +2,7 @@
 
 A static, recruiter-facing portfolio with professional experience, a browsable project library, technical case studies and a research section. The build emits HTML, CSS, JavaScript and local images. It requires no service credentials or npm dependencies.
 
-The homepage portrait comes from the owner's [GitHub profile](https://github.com/AbdullahUsman0). Instrument Serif is self-hosted under the [SIL Open Font License](static/instrument-serif-license.txt).
+The homepage portrait was supplied by the owner. Instrument Serif is self-hosted under the [SIL Open Font License](static/instrument-serif-license.txt).
 
 ## Run locally
 

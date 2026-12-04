@@ -44,7 +44,7 @@ export function layout({title, description, path, body, noindex = false}) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf5ee">
+  <meta name="theme-color" content="#f7f3eb">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex">' : ''}
@@ -124,7 +124,7 @@ export function home(availableCVs) {
     <div class="actions">${button('Explore selected work', '#work')}${button('View experience', '/experience/', 'secondary')}</div>
     <div class="hero__meta">${status(profile.availability)}<span>${esc(profile.location)}</span></div>
   </div><figure class="hero-portrait">
-    <div class="hero-portrait__mat"><img src="/assets/abdullah-portrait.webp" alt="Portrait of ${esc(profile.name)}" width="460" height="460" fetchpriority="high"></div>
+    <div class="hero-portrait__mat"><div class="hero-portrait__frame"><img src="/assets/abdullah-portrait.webp" srcset="/assets/abdullah-portrait-440.webp 440w, /assets/abdullah-portrait.webp 900w" sizes="(max-width: 700px) 35vw, (max-width: 1050px) 37vw, 375px" alt="${esc(profile.name)} in a plaza with a mosque and domed fountain behind him" width="900" height="1125" fetchpriority="high"></div></div>
   </figure></section>
   <div class="focus-band"><div class="shell focus-grid" aria-label="Professional focus">${focus.map((item, index) => `<article class="focus-item">${icon(['agent', 'check', 'layers', 'code'][index])}<div><h2>${link(item.title, `/projects/?focus=${item.filter}`)}</h2><p>${esc(item.description)}</p></div></article>`).join('')}</div></div>
   <section class="shell section" id="experience" aria-labelledby="experience-title">

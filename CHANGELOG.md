@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 · Portrait and cobalt theme
+
+- Added the owner’s new portrait and adjusted its desktop frame and mobile crop. Restored the cream-and-cobalt palette and matched the favicon and share image.
+
 ## 2026-12-05 · GitHub Pages release
 
 - Set the canonical URL to the existing GitHub Pages user site. The same origin is used for the sitemap and social preview metadata.

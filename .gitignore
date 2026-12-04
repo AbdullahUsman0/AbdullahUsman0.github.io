@@ -1,5 +1,10 @@
-.sites-runtime/
-*.tar.gz
-
-# Local Netlify folder
-.netlify
+node_modules/
+dist/
+.env*
+*.log
+CONTENT_INVENTORY.md
+CONTENT_VERIFICATION.md
+GITHUB_IMPROVEMENTS.md
+PORTFOLIO_PLAN.md
+TESTING_REPORT.md
+previews/
